@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Management Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="captcha-style.css">
+    <link rel="stylesheet" href="ai-chat.css">
+    <link rel="stylesheet" href="charts.css">
+    <link rel="stylesheet" href="advanced-chat.css">
+</head>
+<body>
+    <header>
+        <h1>City Management Platform</h1>
+        <nav>
+            <button id="adminBtn">Admin</button>
+            <button id="userBtn">User</button>
+            <button id="logoutBtn" class="hidden">Logout</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Welcome Panel -->
+        <section id="welcomePanel" class="panel welcome-panel-enhanced">
+            <div class="hero-section">
+                <div class="hero-background">
+                    <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200&h=600&fit=crop" alt="City skyline" class="hero-image-enhanced">
+                    <div class="hero-overlay"></div>
+                </div>
+                <div class="hero-content">
+                    <h1 class="hero-title">City Management Platform</h1>
+                    <p class="hero-subtitle">Your gateway to smart city services and digital governance</p>
+                    <div class="hero-features">
+                        <span class="feature-badge">✨ Smart Services</span>
+                        <span class="feature-badge">📊 Real-time Data</span>
+                        <span class="feature-badge">🔒 Secure Access</span>
+                    </div>
+                </div>
+            </div>
+            <div class="role-selection-enhanced">
+                <h2 class="selection-title">Choose Your Access Level</h2>
+                <div class="role-cards">
+                    <div class="role-card admin-card">
+                        <div class="card-glow"></div>
+                        <div class="role-icon-enhanced admin-icon-enhanced">👨💼</div>
+                        <h3>Administrator</h3>
+                        <p>Manage city infrastructure, monitor services, and oversee operations</p>
+                        <ul class="role-features">
+                            <li>✓ Service Management</li>
+                            <li>✓ User Analytics</li>
+                            <li>✓ System Control</li>
+                        </ul>
+                        <button id="selectAdmin" class="role-btn-enhanced admin-btn-enhanced" onclick="showAdminLogin()">Access Admin Panel</button>
+                    </div>
+                    <div class="role-card user-card">
+                        <div class="card-glow"></div>
+                        <div class="role-icon-enhanced user-icon-enhanced">👥</div>
+                        <h3>Citizen Portal</h3>
+                        <p>Access city services, report issues, and stay connected with your community</p>
+                        <ul class="role-features">
+                            <li>✓ Service Directory</li>
+                            <li>✓ Issue Reporting</li>
+                            <li>✓ Real-time Updates</li>
+                        </ul>
+                        <button id="selectUser" class="role-btn-enhanced user-btn-enhanced" onclick="showUserLogin()">Enter Citizen Portal</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Login Panel -->
+        <section id="adminLoginPanel" class="panel hidden admin-login-enhanced">
+            <nav class="breadcrumb">
+                <a onclick="showWelcome()" class="nav-item">🏠 Home</a>
+                <span class="separator">></span>
+                <span class="nav-item current">🔐 Admin Login</span>
+            </nav>
+            <div class="admin-login-wrapper">
+                <div class="admin-login-side">
+                    <div class="admin-branding">
+                        <div class="admin-logo">🏛️</div>
+                        <h2>Administrator Portal</h2>
+                        <p>Secure access to city management systems</p>
+                        <div class="admin-features">
+                            <div class="feature-item">✓ System Management</div>
+                            <div class="feature-item">✓ User Analytics</div>
+                            <div class="feature-item">✓ Service Control</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-form-side">
+                    <div class="admin-form-header">
+                        <h3>Sign In</h3>
+                        <p>Enter your credentials to continue</p>
+                    </div>
+                    <form id="adminLoginForm" class="admin-form">
+                        <div class="input-wrapper">
+                            <label>Username</label>
+                            <div class="input-container">
+                                <span class="input-icon">👤</span>
+                                <input type="text" id="adminUsername" placeholder="Enter admin username" required>
+                            </div>
+                        </div>
+                        <div class="input-wrapper">
+                            <label>Password</label>
+                            <div class="input-container">
+                                <span class="input-icon">🔒</span>
+                                <input type="password" id="adminPassword" placeholder="Enter password" required>
+                            </div>
+                        </div>
+                        <div class="captcha-container">
+                            <span id="adminLoginCaptchaText"></span>
+                            <input type="text" id="adminLoginCaptchaInput" placeholder="Enter CAPTCHA" required>
+                            <button type="button" onclick="generateAdminLoginCaptcha()">🔄</button>
+                        </div>
+                        <button type="submit" class="admin-submit-btn">Access Dashboard</button>
+                    </form>
+                    <div class="admin-form-footer">
+                        <button onclick="showAdminReset()" class="forgot-link">Forgot Password?</button>
+                        <button onclick="showWelcome()" class="home-link">← Back to Home</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- User Login Panel -->
+        <section id="userLoginPanel" class="panel hidden user-auth-enhanced">
+            <nav class="breadcrumb">
+                <a onclick="showWelcome()" class="nav-item">🏠 Home</a>
+                <span class="separator">></span>
+                <span class="nav-item current">👤 User Login</span>
+            </nav>
+            <div class="user-auth-container">
+                <div class="auth-tabs">
+                    <button class="tab-btn active" onclick="showLoginTab()">Sign In</button>
+                    <button class="tab-btn" onclick="showRegisterTab()">Register</button>
+                </div>
+                
+                <div id="loginTab" class="auth-tab-content active">
+                    <div class="auth-header">
+                        <div class="auth-icon user-icon">👤</div>
+                        <h2>Welcome Back</h2>
+                        <p>Sign in to access city services</p>
+                    </div>
+                    <form id="userLoginForm" class="auth-form">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="userUsername" placeholder="Enter your username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="userPassword" placeholder="Enter your password" required>
+                        </div>
+                        <div class="captcha-container">
+                            <span id="loginCaptchaText"></span>
+                            <input type="text" id="loginCaptchaInput" placeholder="Enter CAPTCHA" required>
+                            <button type="button" onclick="generateLoginCaptcha()">🔄</button>
+                        </div>
+                        <button type="submit" class="auth-btn login-btn-styled">Sign In</button>
+                    </form>
+                    <div class="auth-links">
+                        <button onclick="showUserReset()" class="text-link">Forgot Password?</button>
+                    </div>
+                </div>
+                
+                <div id="registerTab" class="auth-tab-content">
+                    <div class="auth-header">
+                        <div class="auth-icon register-icon">➕</div>
+                        <h2>Create Account</h2>
+                        <p>Join our city management platform</p>
+                    </div>
+                    <form id="userRegisterForm" class="auth-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Username</label>
+                                <input type="text" id="regUsername" placeholder="Choose username" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="regFullName" placeholder="Your full name" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="regEmail" placeholder="Your email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="regPhone" placeholder="Phone number" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="regPassword" placeholder="Create password (5-8 chars, mixed case, number, special char)" required>
+                            <div class="password-hint">Must include: uppercase, lowercase, number, special character (5-8 chars)</div>
+                        </div>
+                        <div class="captcha-container">
+                            <span id="registerCaptchaText"></span>
+                            <input type="text" id="registerCaptchaInput" placeholder="Enter CAPTCHA" required>
+                            <button type="button" onclick="generateRegisterCaptcha()">🔄</button>
+                        </div>
+                        <button type="submit" class="auth-btn register-btn-styled">Create Account</button>
+                    </form>
+                </div>
+                
+                <div class="auth-footer">
+                    <button onclick="showWelcome()" class="back-link">← Back to Home</button>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Admin Panel -->
+        <section id="adminPanel" class="panel hidden">
+            <div class="dashboard-header">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=200&fit=crop" alt="City buildings" class="dashboard-image">
+                <h2>Admin Dashboard</h2>
+            </div>
+            <div class="admin-nav">
+                <button onclick="showAddForm()" class="nav-tab">📝 Add City Info</button>
+                <button onclick="showEditServices()" class="nav-tab">✏️ Edit Services</button>
+                <button onclick="showReports()" class="nav-tab">📋 View Reports</button>
+                <button onclick="showFeedbacks()" class="nav-tab">💬 View Feedback</button>
+                <button onclick="showUsers()" class="nav-tab">👥 View Users</button>
+                <button onclick="showCreateAdmin()" class="nav-tab">➕ Create Admin</button>
+                <button onclick="showAdminChat()" class="nav-tab">💬 Live Chat</button>
+                <button onclick="showAnalytics()" class="nav-tab">📈 Live Analytics</button>
+                <button onclick="showDeleteOptions()" class="nav-tab delete-tab">🗑️ Delete Services</button>
+            </div>
+            
+            <div id="addForm" class="form-container hidden">
+                <h3>Add City Information</h3>
+                <form id="cityForm">
+                    <input type="text" id="cityName" placeholder="City/Area Name" required>
+                    <input type="text" id="serviceName" placeholder="Service/Facility Name" required>
+                    <select id="serviceType" required>
+                        <option value="">Select Type</option>
+                        <option value="hospital">Hospital</option>
+                        <option value="school">School</option>
+                        <option value="police-station">Police Station</option>
+                        <option value="fire-station">Fire Station</option>
+                        <option value="library">Library</option>
+                        <option value="park">Park</option>
+                        <option value="transport">Transport</option>
+                        <option value="utility">Utility</option>
+                        <option value="government">Government Office</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <input type="text" id="address" placeholder="Full Address" required>
+                    <input type="text" id="latitude" placeholder="Latitude (e.g., 40.7128)">
+                    <input type="text" id="longitude" placeholder="Longitude (e.g., -74.0060)">
+                    <input type="tel" id="phone" placeholder="Phone Number">
+                    <input type="email" id="email" placeholder="Email Address">
+                    <input type="text" id="hours" placeholder="Operating Hours (e.g., 9 AM - 5 PM)">
+                    <input type="text" id="emergency" placeholder="Emergency Contact (if applicable)">
+                    <button type="submit">Add Service</button>
+                </form>
+            </div>
+            
+            <div id="reportsSection" class="section hidden">
+                <h3>User Reports</h3>
+                <div id="reportsList">
+                    <div class="report-item">
+                        <h4>Issue with: Road Problems</h4>
+                        <p>Large pothole on Main Road near Tadepalli Hospital causing traffic issues</p>
+                        <div class="status pending">PENDING</div>
+                        <button class="status-btn">Mark Solved</button>
+                        <button class="status-btn">Mark Unsolved</button>
+                        <div class="meta">Reported by: user123 on 12/15/2024</div>
+                    </div>
+                    <div class="report-item">
+                        <h4>Issue with: Street Light Problems</h4>
+                        <p>Street lights not working on Library Street for past 3 days</p>
+                        <div class="status pending">PENDING</div>
+                        <button class="status-btn">Mark Solved</button>
+                        <button class="status-btn">Mark Unsolved</button>
+                        <div class="meta">Reported by: citizen456 on 12/14/2024</div>
+                    </div>
+                    <div class="report-item">
+                        <h4>Issue with: Municipal Problems</h4>
+                        <p>Water supply disruption in Tadepalli area since morning</p>
+                        <div class="status solved">SOLVED</div>
+                        <button class="delete-btn">Delete Report</button>
+                        <div class="meta">Reported by: resident789 on 12/13/2024</div>
+                    </div>
+                    <div class="report-item">
+                        <h4>Issue with: Road Problems</h4>
+                        <p>Traffic signal malfunction at Benz Circle intersection</p>
+                        <div class="status pending">PENDING</div>
+                        <button class="status-btn">Mark Solved</button>
+                        <button class="status-btn">Mark Unsolved</button>
+                        <div class="meta">Reported by: driver101 on 12/12/2024</div>
+                    </div>
+                    <div class="report-item">
+                        <h4>Issue with: Other Issues</h4>
+                        <p>Garbage collection missed in residential area for 2 days</p>
+                        <div class="status unsolved">UNSOLVED</div>
+                        <button class="status-btn">Mark Solved</button>
+                        <button class="status-btn">Mark Unsolved</button>
+                        <div class="meta">Reported by: homeowner202 on 12/11/2024</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="feedbackSection" class="section hidden">
+                <h3>User Feedback</h3>
+                <div id="feedbackList">
+                    <div class="feedback-item">
+                        <h4>Feedback for: Road Problems</h4>
+                        <p>The road repair work was completed quickly and efficiently. Very satisfied with the service.</p>
+                        <div class="rating">Rating: 5/5 stars</div>
+                        <div class="status reviewed">REVIEWED</div>
+                        <button class="status-btn">Mark Reviewed</button>
+                        <button class="delete-btn">Delete Feedback</button>
+                        <div class="meta">By: user123 on 12/15/2024</div>
+                    </div>
+                    <div class="feedback-item">
+                        <h4>Feedback for: Street Light Problems</h4>
+                        <p>Street lights were fixed within 24 hours as promised. Great response time!</p>
+                        <div class="rating">Rating: 4/5 stars</div>
+                        <div class="status pending">PENDING</div>
+                        <button class="status-btn">Mark Reviewed</button>
+                        <button class="delete-btn">Delete Feedback</button>
+                        <div class="meta">By: citizen456 on 12/14/2024</div>
+                    </div>
+                    <div class="feedback-item">
+                        <h4>Feedback for: Municipal Problems</h4>
+                        <p>Water supply restoration took longer than expected. Could improve communication.</p>
+                        <div class="rating">Rating: 3/5 stars</div>
+                        <div class="status pending">PENDING</div>
+                        <button class="status-btn">Mark Reviewed</button>
+                        <button class="delete-btn">Delete Feedback</button>
+                        <div class="meta">By: resident789 on 12/13/2024</div>
+                    </div>
+                    <div class="feedback-item">
+                        <h4>Feedback for: Other Issues</h4>
+                        <p>Excellent service from the municipal team. Very professional and courteous staff.</p>
+                        <div class="rating">Rating: 5/5 stars</div>
+                        <div class="status reviewed">REVIEWED</div>
+                        <button class="status-btn">Mark Reviewed</button>
+                        <button class="delete-btn">Delete Feedback</button>
+                        <div class="meta">By: homeowner202 on 12/12/2024</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="usersSection" class="section hidden">
+                <h3>Registered Users</h3>
+                <div id="usersList">
+                    <div class="user-item">
+                        <h4>Rajesh Kumar (@rajesh123)</h4>
+                        <p><strong>Phone:</strong> 9876543210</p>
+                        <p><strong>Email:</strong> rajesh.kumar@gmail.com</p>
+                        <div class="user-status">
+                            <span class="status-badge active">ACTIVE</span>
+                            <button class="block-btn block">Block</button>
+                        </div>
+                        <div class="meta">Registered: 12/10/2024</div>
+                    </div>
+                    <div class="user-item">
+                        <h4>Priya Sharma (@priya456)</h4>
+                        <p><strong>Phone:</strong> 9123456789</p>
+                        <p><strong>Email:</strong> priya.sharma@yahoo.com</p>
+                        <div class="user-status">
+                            <span class="status-badge active">ACTIVE</span>
+                            <button class="block-btn block">Block</button>
+                        </div>
+                        <div class="meta">Registered: 12/08/2024</div>
+                    </div>
+                    <div class="user-item">
+                        <h4>Amit Patel (@amit789)</h4>
+                        <p><strong>Phone:</strong> 9988776655</p>
+                        <p><strong>Email:</strong> amit.patel@hotmail.com</p>
+                        <div class="user-status">
+                            <span class="status-badge active">ACTIVE</span>
+                            <button class="block-btn block">Block</button>
+                        </div>
+                        <div class="meta">Registered: 12/05/2024</div>
+                    </div>
+                    <div class="user-item blocked-user">
+                        <h4>Ravi Singh (@ravi101)</h4>
+                        <p><strong>Phone:</strong> 9555444333</p>
+                        <p><strong>Email:</strong> ravi.singh@outlook.com</p>
+                        <div class="user-status">
+                            <span class="status-badge blocked">BLOCKED</span>
+                            <button class="block-btn unblock">Unblock</button>
+                        </div>
+                        <div class="meta">Registered: 12/01/2024</div>
+                    </div>
+                    <div class="user-item">
+                        <h4>Sunita Reddy (@sunita202)</h4>
+                        <p><strong>Phone:</strong> 9444333222</p>
+                        <p><strong>Email:</strong> sunita.reddy@gmail.com</p>
+                        <div class="user-status">
+                            <span class="status-badge active">ACTIVE</span>
+                            <button class="block-btn block">Block</button>
+                        </div>
+                        <div class="meta">Registered: 11/28/2024</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="deleteSection" class="section hidden">
+                <h3>Select City Services to Delete</h3>
+                <div id="deleteList"></div>
+                <button onclick="deleteSelected()" class="delete-btn">Delete Selected</button>
+            </div>
+            
+            <div id="editServicesSection" class="section hidden">
+                <h3>Edit City Services</h3>
+                <div id="editServicesList">
+                    <div class="edit-service-item">
+                        <h4>Tadepalli Government Hospital</h4>
+                        <p><strong>City:</strong> Tadepalli | <strong>Type:</strong> hospital</p>
+                        <p><strong>Address:</strong> Main Road, Tadepalli, Guntur District</p>
+                        <button class="edit-btn">Edit</button>
+                    </div>
+                    <div class="edit-service-item">
+                        <h4>Tadepalli Police Station</h4>
+                        <p><strong>City:</strong> Tadepalli | <strong>Type:</strong> police station</p>
+                        <p><strong>Address:</strong> Police Station Road, Tadepalli</p>
+                        <button class="edit-btn">Edit</button>
+                    </div>
+                    <div class="edit-service-item">
+                        <h4>Government General Hospital</h4>
+                        <p><strong>City:</strong> Vijayawada | <strong>Type:</strong> hospital</p>
+                        <p><strong>Address:</strong> Hospital Road, Vijayawada</p>
+                        <button class="edit-btn">Edit</button>
+                    </div>
+                    <div class="edit-service-item">
+                        <h4>VMC Office</h4>
+                        <p><strong>City:</strong> Vijayawada | <strong>Type:</strong> government</p>
+                        <p><strong>Address:</strong> Municipal Corporation, Vijayawada</p>
+                        <button class="edit-btn">Edit</button>
+                    </div>
+                    <div class="edit-service-item">
+                        <h4>Tadepalli Municipal Office</h4>
+                        <p><strong>City:</strong> Tadepalli | <strong>Type:</strong> government</p>
+                        <p><strong>Address:</strong> Municipal Building, Tadepalli</p>
+                        <button class="edit-btn">Edit</button>
+                    </div>
+                    <div class="edit-service-item">
+                        <h4>Tadepalli Public Library</h4>
+                        <p><strong>City:</strong> Tadepalli | <strong>Type:</strong> library</p>
+                        <p><strong>Address:</strong> Library Street, Tadepalli</p>
+                        <button class="edit-btn">Edit</button>
+                    </div>
+                    <div class="edit-service-item">
+                        <h4>Tadepalli Bus Station</h4>
+                        <p><strong>City:</strong> Tadepalli | <strong>Type:</strong> transport</p>
+                        <p><strong>Address:</strong> Bus Stand Road, Tadepalli</p>
+                        <button class="edit-btn">Edit</button>
+                    </div>
+                    <div class="edit-service-item">
+                        <h4>One Town Police Station</h4>
+                        <p><strong>City:</strong> Vijayawada | <strong>Type:</strong> police station</p>
+                        <p><strong>Address:</strong> One Town, Vijayawada</p>
+                        <button class="edit-btn">Edit</button>
+                    </div>
+                    <div class="edit-service-item">
+                        <h4>Vijayawada Railway Station</h4>
+                        <p><strong>City:</strong> Vijayawada | <strong>Type:</strong> transport</p>
+                        <p><strong>Address:</strong> Railway Station Road, Vijayawada</p>
+                        <button class="edit-btn">Edit</button>
+                    </div>
+                    <div class="edit-service-item">
+                        <h4>Indira Gandhi Municipal Stadium</h4>
+                        <p><strong>City:</strong> Vijayawada | <strong>Type:</strong> park</p>
+                        <p><strong>Address:</strong> Benz Circle, Vijayawada</p>
+                        <button class="edit-btn">Edit</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="editServiceForm" class="form-container hidden">
+                <h3>Edit Service Details</h3>
+                <form id="serviceEditForm">
+                    <input type="hidden" id="editServiceId">
+                    <input type="text" id="editCityName" placeholder="City/Area Name" required>
+                    <input type="text" id="editServiceName" placeholder="Service/Facility Name" required>
+                    <select id="editServiceType" required>
+                        <option value="">Select Type</option>
+                        <option value="hospital">Hospital</option>
+                        <option value="school">School</option>
+                        <option value="police-station">Police Station</option>
+                        <option value="fire-station">Fire Station</option>
+                        <option value="library">Library</option>
+                        <option value="park">Park</option>
+                        <option value="transport">Transport</option>
+                        <option value="utility">Utility</option>
+                        <option value="government">Government Office</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <input type="text" id="editAddress" placeholder="Full Address" required>
+                    <input type="text" id="editLatitude" placeholder="Latitude">
+                    <input type="text" id="editLongitude" placeholder="Longitude">
+                    <input type="tel" id="editPhone" placeholder="Phone Number">
+                    <input type="email" id="editEmail" placeholder="Email Address">
+                    <input type="text" id="editHours" placeholder="Operating Hours">
+                    <input type="text" id="editEmergency" placeholder="Emergency Contact">
+                    <button type="submit">Update Service</button>
+                    <button type="button" onclick="cancelEdit()">Cancel</button>
+                </form>
+            </div>
+            
+            <div id="createAdminSection" class="section hidden">
+                <div class="admin-register-container">
+                    <div class="admin-register-header">
+                        <div class="admin-register-icon">👨‍💼</div>
+                        <h3>Create New Admin Account</h3>
+                        <p>Add a new administrator to manage the city platform</p>
+                    </div>
+                    
+                    <form id="createAdminForm" class="admin-register-form">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Admin Username</label>
+                                <input type="text" id="newAdminUsername" placeholder="Enter unique username" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Admin Password</label>
+                                <input type="password" id="newAdminPassword" placeholder="Create secure password" required>
+                            </div>
+                        </div>
+                        <div class="captcha-container">
+                            <span id="createAdminCaptchaText"></span>
+                            <input type="text" id="createAdminCaptchaInput" placeholder="Enter CAPTCHA" required>
+                            <button type="button" onclick="generateCreateAdminCaptcha()">🔄</button>
+                        </div>
+                        <button type="submit" class="create-admin-btn">Create Admin Account</button>
+                    </form>
+                    
+                    <div class="admin-list-section">
+                        <div id="adminsList"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="adminChatSection" class="section hidden">
+                <div class="admin-chat-header">
+                    <h3>💬 Advanced Chat Management</h3>
+                    <div class="admin-chat-controls">
+                        <button onclick="refreshChatData()" class="refresh-btn">🔄 Refresh</button>
+                        <button onclick="exportAllChats()" class="export-btn">💾 Export All</button>
+                        <button onclick="toggleChatNotifications()" class="notify-btn" id="notifyBtn">🔔 Notifications</button>
+                    </div>
+                </div>
+                
+                <div class="admin-chat-dashboard">
+                    <div class="chat-stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="activeUsers">0</div>
+                                <div class="stat-label">Active Users</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💬</div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="totalMessages">0</div>
+                                <div class="stat-label">Total Messages</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="avgResponseTime">2.3</div>
+                                <div class="stat-label">Avg Response (min)</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🟢</div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="onlineAgents">1</div>
+                                <div class="stat-label">Online Agents</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-chat-tabs">
+                        <button class="admin-tab active" onclick="showAdminTab('live')">🟢 Live Chats</button>
+                        <button class="admin-tab" onclick="showAdminTab('queue')">📋 Queue</button>
+                        <button class="admin-tab" onclick="showAdminTab('history')">📅 History</button>
+                        <button class="admin-tab" onclick="showAdminTab('analytics')">📈 Analytics</button>
+                    </div>
+                    
+                    <div id="liveChatTab" class="admin-tab-content active">
+                        <div class="chat-interface">
+                            <div class="user-list">
+                                <h4>Active Users</h4>
+                                <div id="activeUsersList" class="users-list"></div>
+                            </div>
+                            
+                            <div class="chat-window">
+                                <div class="chat-header">
+                                    <div class="selected-user" id="selectedUser">Select a user to chat</div>
+                                    <div class="chat-actions">
+                                        <button onclick="transferChat()" class="action-btn">🔄 Transfer</button>
+                                        <button onclick="endChat()" class="action-btn">❌ End Chat</button>
+                                    </div>
+                                </div>
+                                
+                                <div id="adminChatMessages" class="admin-chat-messages"></div>
+                                
+                                <div class="admin-chat-input">
+                                    <div class="input-tools">
+                                        <button onclick="insertTemplate('greeting')" class="template-btn">Greeting</button>
+                                        <button onclick="insertTemplate('closing')" class="template-btn">Closing</button>
+                                        <button onclick="insertTemplate('escalate')" class="template-btn">Escalate</button>
+                                    </div>
+                                    <div class="input-container">
+                                        <select id="chatUser">
+                                            <option value="">Select User</option>
+                                        </select>
+                                        <input type="text" id="adminChatInput" placeholder="Type your response...">
+                                        <button onclick="sendAdminMessage()" class="send-btn">📤</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="queueTab" class="admin-tab-content">
+                        <div class="queue-header">
+                            <h4>Support Queue</h4>
+                            <div class="queue-stats">
+                                <span>Waiting: <strong id="queueCount">0</strong></span>
+                                <span>Avg Wait: <strong id="avgWait">0 min</strong></span>
+                            </div>
+                        </div>
+                        <div id="supportQueue" class="support-queue"></div>
+                    </div>
+                    
+                    <div id="historyTab" class="admin-tab-content">
+                        <div class="history-filters">
+                            <input type="date" id="adminHistoryDate">
+                            <select id="adminHistoryUser">
+                                <option value="">All Users</option>
+                            </select>
+                            <button onclick="filterAdminHistory()" class="filter-btn">Filter</button>
+                        </div>
+                        <div id="adminChatHistory" class="admin-chat-history"></div>
+                    </div>
+                    
+                    <div id="analyticsTab" class="admin-tab-content">
+                        <div class="analytics-grid">
+                            <div class="analytics-card">
+                                <h4>Chat Volume</h4>
+                                <canvas id="chatVolumeChart" width="300" height="200"></canvas>
+                            </div>
+                            <div class="analytics-card">
+                                <h4>Response Times</h4>
+                                <canvas id="responseTimeChart" width="300" height="200"></canvas>
+                            </div>
+                            <div class="analytics-card">
+                                <h4>User Satisfaction</h4>
+                                <canvas id="satisfactionChart" width="300" height="200"></canvas>
+                            </div>
+                            <div class="analytics-card">
+                                <h4>Top Issues</h4>
+                                <div id="topIssues" class="issues-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="analyticsSection" class="section hidden">
+                <h3>📈 Live Analytics Dashboard</h3>
+                <div class="analytics-controls">
+                    <button onclick="refreshCharts()" class="refresh-btn">🔄 Refresh Data</button>
+                    <select id="timeRange" onchange="updateTimeRange()">
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
+                </div>
+                
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h4>Daily Reports</h4>
+                        <canvas id="dailyChart" width="300" height="200"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h4>User Activity</h4>
+                        <canvas id="userActivityChart" width="300" height="200"></canvas>
+                    </div>
+                </div>
+                
+                <div class="live-stats">
+                    <div class="stat-box">
+                        <div class="stat-number" id="liveReports">0</div>
+                        <div class="stat-label">Active Reports</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="liveUsers">0</div>
+                        <div class="stat-label">Online Users</div>
+                    </div>
+
+                    <div class="stat-box">
+                        <div class="stat-number" id="liveFeedback">0</div>
+                        <div class="stat-label">New Feedback</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Reset Panel -->
+        <section id="adminResetPanel" class="panel hidden">
+            <nav class="breadcrumb">
+                <a onclick="showWelcome()" class="nav-item">🏠 Home</a>
+                <span class="separator">></span>
+                <a onclick="showAdminLogin()" class="nav-item">🔐 Admin Login</a>
+                <span class="separator">></span>
+                <span class="nav-item current">🔑 Reset Password</span>
+            </nav>
+            <h2>Admin Password Reset</h2>
+            <form id="adminResetForm">
+                <input type="text" id="resetAdminUsername" placeholder="Admin Username" required>
+                <input type="password" id="newAdminPassword" placeholder="New Password" required>
+                <input type="password" id="confirmAdminPassword" placeholder="Confirm New Password" required>
+                <button type="submit">Reset Password</button>
+            </form>
+            <button onclick="showAdminLogin()">Back to Login</button>
+        </section>
+
+        <!-- User Reset Panel -->
+        <section id="userResetPanel" class="panel hidden">
+            <nav class="breadcrumb">
+                <a onclick="showWelcome()" class="nav-item">🏠 Home</a>
+                <span class="separator">></span>
+                <a onclick="showUserLogin()" class="nav-item">👤 User Login</a>
+                <span class="separator">></span>
+                <span class="nav-item current">🔑 Reset Password</span>
+            </nav>
+            <h2>User Password Reset</h2>
+            <form id="userResetForm">
+                <input type="text" id="resetUserUsername" placeholder="Username" required>
+                <input type="email" id="resetUserEmail" placeholder="Email Address" required>
+                <input type="password" id="newUserPassword" placeholder="New Password" required>
+                <input type="password" id="confirmUserPassword" placeholder="Confirm New Password" required>
+                <button type="submit">Reset Password</button>
+            </form>
+            <button onclick="showUserLogin()">Back to Login</button>
+        </section>
+
+        <!-- User Panel -->
+        <section id="userPanel" class="panel hidden">
+            <div class="dashboard-header">
+                <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=600&h=200&fit=crop" alt="City park" class="dashboard-image">
+                <h2>City Information</h2>
+            </div>
+            <div class="search-container">
+                <select id="cityFilter">
+                    <option value="">All Cities</option>
+                </select>
+                <input type="text" id="searchInput" placeholder="Search city services...">
+                <button onclick="searchServices()">Search</button>
+            </div>
+            
+            <div class="user-nav">
+                <button onclick="showCityServices()" class="nav-tab active">🏠 City Services</button>
+                <button onclick="showReportForm()" class="nav-tab">🚨 Report Issue</button>
+                <button onclick="showFeedbackForm()" class="nav-tab">💬 Give Feedback</button>
+                <button onclick="showMyReports()" class="nav-tab">📋 My Reports</button>
+                <button onclick="showNotifications()" class="nav-tab">📢 Notifications</button>
+                <button onclick="showPayments()" class="nav-tab">💳 Pay Bills</button>
+                <button onclick="showChat()" class="nav-tab">💬 Live Chat</button>
+                <button onclick="showDashboard()" class="nav-tab">📊 Dashboard</button>
+                <button onclick="showUserAnalytics()" class="nav-tab">📈 My Analytics</button>
+            </div>
+
+            <div id="servicesDisplay" class="services-grid"></div>
+            
+            <div id="reportForm" class="form-container hidden">
+                <h3>Report Issue</h3>
+                <form id="issueForm">
+                    <select id="issueService" required>
+                        <option value="">Select Issue Type</option>
+                        <option value="road">Road Problems</option>
+                        <option value="streetlight">Street Light Problems</option>
+                        <option value="municipal">Municipal Problems</option>
+                        <option value="ragging">Ragging Issues</option>
+                        <option value="other">Other Issues</option>
+                    </select>
+                    <textarea id="issueDesc" placeholder="Describe the issue" required></textarea>
+                    <button type="submit">Submit Report</button>
+                </form>
+            </div>
+            
+            <div id="feedbackForm" class="form-container hidden">
+                <h3>Provide Feedback</h3>
+                <form id="userFeedbackForm">
+                    <select id="feedbackService" required>
+                        <option value="">Select Issue Type</option>
+                        <option value="road">Road Problems</option>
+                        <option value="streetlight">Street Light Problems</option>
+                        <option value="municipal">Municipal Problems</option>
+                        <option value="ragging">Ragging Issues</option>
+                        <option value="other">Other Issues</option>
+                    </select>
+                    <textarea id="feedbackDesc" placeholder="Your feedback" required></textarea>
+                    <select id="rating" required>
+                        <option value="">Rate Service</option>
+                        <option value="5">Excellent</option>
+                        <option value="4">Good</option>
+                        <option value="3">Average</option>
+                        <option value="2">Poor</option>
+                        <option value="1">Very Poor</option>
+                    </select>
+                    <button type="submit">Submit Feedback</button>
+                </form>
+            </div>
+            
+            <div id="myReportsSection" class="section hidden">
+                <h3>My Reports & Feedback</h3>
+                <div id="myReportsList"></div>
+            </div>
+            
+            <div id="notificationsSection" class="section hidden">
+                <h3>Notifications</h3>
+                <div id="notificationsList"></div>
+            </div>
+            
+            <div id="paymentsSection" class="section hidden">
+                <h3>Pay Municipal Bills</h3>
+                <div class="payment-container">
+                    <select id="billType" required>
+                        <option value="">Select Bill Type</option>
+                        <option value="water">Water Bill</option>
+                        <option value="electricity">Electricity Bill</option>
+                        <option value="property">Property Tax</option>
+                        <option value="waste">Waste Management</option>
+                    </select>
+                    <input type="text" id="billNumber" placeholder="Bill Number" required>
+                    <input type="number" id="amount" placeholder="Amount (₹)" required>
+                    <div class="captcha-container">
+                        <span id="captchaText"></span>
+                        <input type="text" id="captchaInput" placeholder="Enter CAPTCHA" required>
+                        <button onclick="generateCaptcha()">🔄</button>
+                    </div>
+                    <button onclick="processPayment()">Pay Now</button>
+                </div>
+            </div>
+            
+            <div id="chatSection" class="section hidden">
+                <div class="advanced-chat-header">
+                    <div class="chat-title">
+                        <h3>🌅 Aurora - Your City Assistant</h3>
+                        <div class="chat-status">
+                            <span class="status-dot online"></span>
+                            <span>Online - Ready to Help</span>
+                        </div>
+                    </div>
+                    <div class="chat-controls">
+                        <button onclick="clearChat()" class="control-btn">🗑️ Clear</button>
+                        <button onclick="exportChat()" class="control-btn">💾 Export</button>
+                        <button onclick="toggleChatTheme()" class="control-btn" id="themeBtn">🌙 Dark</button>
+                    </div>
+                </div>
+                
+                <div class="chat-container" id="chatContainer">
+                    <div id="chatMessages" class="advanced-chat-messages"></div>
+                    <div class="typing-indicator-container" id="typingContainer"></div>
+                </div>
+                
+                <div class="chat-features">
+                    <div class="feature-tabs">
+                        <button class="feature-tab active" onclick="showChatTab('ai')">🤖 AI Chat</button>
+                        <button class="feature-tab" onclick="showChatTab('human')">👥 Human Support</button>
+                        <button class="feature-tab" onclick="showChatTab('history')">📅 History</button>
+                    </div>
+                    
+                    <div id="aiChatTab" class="chat-tab-content active">
+                        <div class="voice-controls">
+                            <button onclick="startVoiceInput()" class="voice-btn" id="voiceBtn">🎤 Voice Input</button>
+                            <button onclick="toggleVoiceOutput()" class="speaker-btn" id="speakerBtn">🔊 Voice Output</button>
+                            <div class="voice-status" id="voiceStatus">Voice Ready</div>
+                        </div>
+                        
+                        <div class="advanced-chat-input">
+                            <div class="input-container">
+                                <input type="text" id="chatInput" placeholder="Ask me anything about city services...">
+                                <button onclick="attachFile()" class="attach-btn">📎</button>
+                                <button onclick="addEmoji()" class="emoji-btn">😊</button>
+                                <button onclick="sendMessage()" class="send-btn">📤</button>
+                            </div>
+                        </div>
+                        
+                        <div class="quick-actions">
+                            <button onclick="quickAction('report road issue')">🛣️ Road Issue</button>
+                            <button onclick="quickAction('pay water bill')">💧 Pay Bill</button>
+                            <button onclick="quickAction('street light problem')">💡 Street Light</button>
+                            <button onclick="quickAction('emergency contact')">🚨 Emergency</button>
+                            <button onclick="quickAction('service hours')">🕰️ Service Hours</button>
+                            <button onclick="quickAction('contact info')">📞 Contact Info</button>
+                        </div>
+                    </div>
+                    
+                    <div id="humanChatTab" class="chat-tab-content">
+                        <div class="human-support-info">
+                            <div class="support-status">
+                                <span class="status-dot online"></span>
+                                <span>Support agents available</span>
+                            </div>
+                            <div class="estimated-wait">Estimated wait time: 2-3 minutes</div>
+                        </div>
+                        
+                        <div class="support-form">
+                            <select id="supportCategory">
+                                <option value="">Select Issue Category</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="billing">Billing Issues</option>
+                                <option value="service">Service Request</option>
+                                <option value="complaint">Complaint</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <textarea id="supportMessage" placeholder="Describe your issue in detail..."></textarea>
+                            <button onclick="requestHumanSupport()" class="support-btn">Connect to Human Agent</button>
+                        </div>
+                    </div>
+                    
+                    <div id="historyChatTab" class="chat-tab-content">
+                        <div class="history-controls">
+                            <input type="date" id="historyDate" onchange="filterChatHistory()">
+                            <select id="historyFilter" onchange="filterChatHistory()">
+                                <option value="all">All Messages</option>
+                                <option value="user">My Messages</option>
+                                <option value="ai">AI Responses</option>
+                                <option value="admin">Admin Messages</option>
+                            </select>
+                            <button onclick="downloadHistory()" class="download-btn">💾 Download</button>
+                        </div>
+                        <div id="chatHistory" class="chat-history"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="dashboardSection" class="section hidden">
+                <h3>My Dashboard</h3>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <h4>My Reports</h4>
+                        <div class="stat-number" id="reportCount">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Feedback Given</h4>
+                        <div class="stat-number" id="feedbackCount">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Bills Paid</h4>
+                        <div class="stat-number" id="billCount">0</div>
+                    </div>
+                </div>
+                <canvas id="activityChart" width="400" height="200"></canvas>
+            </div>
+            
+            <div id="userAnalyticsSection" class="section hidden">
+                <h3>📈 My Personal Analytics</h3>
+                <div class="user-charts-grid">
+                    <div class="chart-container">
+                        <h4>My Reports Status</h4>
+                        <canvas id="myReportsChart" width="250" height="200"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h4>Monthly Activity</h4>
+                        <canvas id="myActivityChart" width="250" height="200"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h4>Payment History</h4>
+                        <canvas id="myPaymentsChart" width="250" height="200"></canvas>
+                    </div>
+                </div>
+                
+                <div class="user-stats">
+                    <div class="user-stat-card">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="myTotalReports">0</div>
+                            <div class="stat-label">Total Reports</div>
+                        </div>
+                    </div>
+                    <div class="user-stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="mySolvedReports">0</div>
+                            <div class="stat-label">Solved Issues</div>
+                        </div>
+                    </div>
+                    <div class="user-stat-card">
+                        <div class="stat-icon">💳</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="myTotalPayments">0</div>
+                            <div class="stat-label">Bills Paid</div>
+                        </div>
+                    </div>
+                    <div class="user-stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="myAvgRating">0</div>
+                            <div class="stat-label">Avg Rating</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+<script>
+// Navigation functions
+function showAdminLogin() {
+    document.getElementById('welcomePanel').classList.add('hidden');
+    document.getElementById('adminLoginPanel').classList.remove('hidden');
+    let captcha = Math.random().toString(36).substring(2, 8).toUpperCase();
+    document.getElementById('adminLoginCaptchaText').textContent = captcha;
+}
+
+function showUserLogin() {
+    document.getElementById('welcomePanel').classList.add('hidden');
+    document.getElementById('userLoginPanel').classList.remove('hidden');
+    let captcha = Math.random().toString(36).substring(2, 8).toUpperCase();
+    document.getElementById('loginCaptchaText').textContent = captcha;
+}
+
+function showWelcome() {
+    document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden'));
+    document.getElementById('welcomePanel').classList.remove('hidden');
+    document.getElementById('logoutBtn').classList.add('hidden');
+    document.getElementById('adminBtn').classList.remove('hidden');
+    document.getElementById('userBtn').classList.remove('hidden');
+}
+
+// Login handlers
+document.addEventListener('DOMContentLoaded', function() {
+    if(document.getElementById('adminLoginForm')) {
+        document.getElementById('adminLoginForm').onsubmit = function(e) {
+            e.preventDefault();
+            document.getElementById('adminLoginPanel').classList.add('hidden');
+            document.getElementById('adminPanel').classList.remove('hidden');
+            document.getElementById('logoutBtn').classList.remove('hidden');
+            document.getElementById('adminBtn').classList.add('hidden');
+            document.getElementById('userBtn').classList.add('hidden');
+        };
+    }
+    
+    if(document.getElementById('userLoginForm')) {
+        document.getElementById('userLoginForm').onsubmit = function(e) {
+            e.preventDefault();
+            document.getElementById('userLoginPanel').classList.add('hidden');
+            document.getElementById('userPanel').classList.remove('hidden');
+            document.getElementById('servicesDisplay').style.display = 'grid';
+            document.getElementById('logoutBtn').classList.remove('hidden');
+            document.getElementById('adminBtn').classList.add('hidden');
+            document.getElementById('userBtn').classList.add('hidden');
+        };
+    }
+    
+    if(document.getElementById('logoutBtn')) {
+        document.getElementById('logoutBtn').onclick = function() {
+            document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('welcomePanel').classList.remove('hidden');
+            document.getElementById('logoutBtn').classList.add('hidden');
+            document.getElementById('adminBtn').classList.remove('hidden');
+            document.getElementById('userBtn').classList.remove('hidden');
+        };
+    }
+});
+
+// Admin panel functions
+function showAddForm() {
+    document.querySelectorAll('#adminPanel .section, #adminPanel .form-container').forEach(el => el.classList.add('hidden'));
+    document.getElementById('addForm').classList.remove('hidden');
+}
+
+function showEditServices() {
+    document.querySelectorAll('#adminPanel .section, #adminPanel .form-container').forEach(el => el.classList.add('hidden'));
+    document.getElementById('editServicesSection').classList.remove('hidden');
+}
+
+function showReports() {
+    document.querySelectorAll('#adminPanel .section, #adminPanel .form-container').forEach(el => el.classList.add('hidden'));
+    document.getElementById('reportsSection').classList.remove('hidden');
+}
+
+function showFeedbacks() {
+    document.querySelectorAll('#adminPanel .section, #adminPanel .form-container').forEach(el => el.classList.add('hidden'));
+    document.getElementById('feedbackSection').classList.remove('hidden');
+}
+
+function showUsers() {
+    document.querySelectorAll('#adminPanel .section, #adminPanel .form-container').forEach(el => el.classList.add('hidden'));
+    document.getElementById('usersSection').classList.remove('hidden');
+}
+
+function showCreateAdmin() {
+    document.querySelectorAll('#adminPanel .section, #adminPanel .form-container').forEach(el => el.classList.add('hidden'));
+    document.getElementById('createAdminSection').classList.remove('hidden');
+}
+
+function showAdminChat() {
+    document.querySelectorAll('#adminPanel .section, #adminPanel .form-container').forEach(el => el.classList.add('hidden'));
+    document.getElementById('adminChatSection').classList.remove('hidden');
+}
+
+function showAnalytics() {
+    document.querySelectorAll('#adminPanel .section, #adminPanel .form-container').forEach(el => el.classList.add('hidden'));
+    document.getElementById('analyticsSection').classList.remove('hidden');
+}
+
+function showDeleteOptions() {
+    document.querySelectorAll('#adminPanel .section, #adminPanel .form-container').forEach(el => el.classList.add('hidden'));
+    document.getElementById('deleteSection').classList.remove('hidden');
+}
+
+// User panel functions
+function showCityServices() {
+    document.querySelectorAll('#userPanel .section, #userPanel .form-container').forEach(el => el.classList.add('hidden'));
+    document.getElementById('servicesDisplay').style.display = 'grid';
+}
+
+function showReportForm() {
+    document.querySelectorAll('#userPanel .section, #userPanel .form-container').forEach(el => el.classList.add('hidden'));
+    document.getElementById('servicesDisplay').style.display = 'none';
+    document.getElementById('reportForm').classList.remove('hidden');
+}
+
+function showFeedbackForm() {
+    document.querySelectorAll('#userPanel .section, #userPanel .form-container').forEach(el => el.classList.add('hidden'));
+    document.getElementById('servicesDisplay').style.display = 'none';
+    document.getElementById('feedbackForm').classList.remove('hidden');
+}
+
+function showMyReports() {
+    document.querySelectorAll('#userPanel .section, #userPanel .form-container').forEach(el => el.classList.add('hidden'));
+    document.getElementById('servicesDisplay').style.display = 'none';
+    document.getElementById('myReportsSection').classList.remove('hidden');
+}
+
+function showNotifications() {
+    document.querySelectorAll('#userPanel .section, #userPanel .form-container').forEach(el => el.classList.add('hidden'));
+    document.getElementById('servicesDisplay').style.display = 'none';
+    document.getElementById('notificationsSection').classList.remove('hidden');
+}
+
+function showPayments() {
+    document.querySelectorAll('#userPanel .section, #userPanel .form-container').forEach(el => el.classList.add('hidden'));
+    document.getElementById('servicesDisplay').style.display = 'none';
+    document.getElementById('paymentsSection').classList.remove('hidden');
+}
+
+function showChat() {
+    document.querySelectorAll('#userPanel .section, #userPanel .form-container').forEach(el => el.classList.add('hidden'));
+    document.getElementById('servicesDisplay').style.display = 'none';
+    document.getElementById('chatSection').classList.remove('hidden');
+}
+
+function showDashboard() {
+    document.querySelectorAll('#userPanel .section, #userPanel .form-container').forEach(el => el.classList.add('hidden'));
+    document.getElementById('servicesDisplay').style.display = 'none';
+    document.getElementById('dashboardSection').classList.remove('hidden');
+}
+
+function showUserAnalytics() {
+    document.querySelectorAll('#userPanel .section, #userPanel .form-container').forEach(el => el.classList.add('hidden'));
+    document.getElementById('servicesDisplay').style.display = 'none';
+    document.getElementById('userAnalyticsSection').classList.remove('hidden');
+}
+</script>
+<script src="script.js"></script>
+</html>
